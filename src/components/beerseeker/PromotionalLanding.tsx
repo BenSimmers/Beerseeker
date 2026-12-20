@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowDown, ArrowUpRight, Compass, X } from 'lucide-react';
+import { Compass, X } from 'lucide-react';
 import { AndroidBetaForm } from './AndroidBetaForm';
 import { SITE_CONFIG, type Feature } from './siteConfig';
 
@@ -20,41 +20,25 @@ const FeatureItem = ({ feature }: { feature: Feature }) => {
 };
 
 const CompassIllustration = () => (
-  <figure
-    className="compass-plate"
+  <div
+    className="compass-dial"
+    role="img"
     aria-label="Illustration of a compass pointing towards the pub"
   >
-    <div className="plate-caption">
-      <span>A little less scrolling.</span>
-      <span>A little more wandering.</span>
+    <span className="direction north">N</span>
+    <span className="direction east">E</span>
+    <span className="direction south">S</span>
+    <span className="direction west">W</span>
+    <div className="dial-inner" />
+    <div className="dial-cross horizontal" />
+    <div className="dial-cross vertical" />
+    <div className="needle">
+      <div />
+      <div />
     </div>
-    <div className="compass-dial" aria-hidden="true">
-      <span className="direction north">N</span>
-      <span className="direction east">E</span>
-      <span className="direction south">S</span>
-      <span className="direction west">W</span>
-      <div className="dial-inner" />
-      <div className="dial-cross horizontal" />
-      <div className="dial-cross vertical" />
-      <div className="needle">
-        <div />
-        <div />
-      </div>
-      <div className="needle-pin" />
-      <span className="dial-wordmark">BEER SEEKER</span>
-    </div>
-    <figcaption>
-      <span className="small-label">Your next stop</span>
-      <span className="pub-caption">
-        Your next pub.
-        <br />
-        <em>This way.</em>
-      </span>
-      <span className="plate-footnote">
-        Pubs · Bars · Breweries · Good company
-      </span>
-    </figcaption>
-  </figure>
+    <div className="needle-pin" />
+    <span className="dial-wordmark">BEER SEEKER</span>
+  </div>
 );
 
 export const PromotionalLanding = () => {
@@ -77,47 +61,42 @@ export const PromotionalLanding = () => {
           <a href="#hello">Our story</a>
         </nav>
         <a className="header-download" href="#download">
-          Get the app <ArrowUpRight size={16} aria-hidden="true" />
+          Get the app
         </a>
       </header>
       <main id="main-content">
         <section className="hero wrap" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="eyebrow">
-              For the pub. For the people. For the wander.
-            </p>
+          <div className="compass-plate">
             <h1 id="hero-title">
               There’s a good
               <br />
               pub <em>that way.</em>
             </h1>
-            <p className="hero-description">
-              In a new city or just around the corner. Find a pub, round up your
-              mates, and let the compass take you there.
-            </p>
-            <a className="button" href={SITE_CONFIG.download.buttons[0].href}>
-              Get Beer Seeker for iOS{' '}
-              <ArrowUpRight size={19} aria-hidden="true" />
-            </a>
-            <button
-              className="text-link android-link"
-              onClick={() => setShowAndroidDialog(true)}
-            >
-              On Android? Join the beta list.
-            </button>
+            <CompassIllustration />
+            <div className="hero-copy">
+              <p className="hero-description">
+                In a new city or just around the corner. Find a pub, round up
+                your mates, and let the compass take you there.
+              </p>
+              <a className="button" href={SITE_CONFIG.download.buttons[0].href}>
+                Get Beer Seeker for iOS
+              </a>
+              <button
+                className="text-link android-link"
+                onClick={() => setShowAndroidDialog(true)}
+              >
+                On Android? Join the beta list.
+              </button>
+            </div>
           </div>
-          <CompassIllustration />
           <a className="hero-scroll small-label" href="#explore">
-            A look around <ArrowDown size={15} aria-hidden="true" />
+            A look around
           </a>
         </section>
         <div className="venue-strip" aria-hidden="true">
           <span>A local you haven’t met yet.</span>
-          <span className="venue-separator">✳</span>
           <span>The next round’s out there.</span>
-          <span className="venue-separator">✳</span>
           <span>Follow your thirst.</span>
-          <span className="venue-separator">✳</span>
         </div>
         <div className="wrap chapters">
           {sections.map((section, index) => (
@@ -222,14 +201,13 @@ export const PromotionalLanding = () => {
                 className="button button-paper"
                 href={SITE_CONFIG.download.buttons[0].href}
               >
-                Download for iOS <ArrowUpRight size={20} aria-hidden="true" />
+                Download for iOS
               </a>
               <button
                 className="text-link"
                 onClick={() => setShowAndroidDialog(true)}
               >
-                Android beta signup{' '}
-                <ArrowUpRight size={16} aria-hidden="true" />
+                Android beta signup
               </button>
             </div>
           </div>

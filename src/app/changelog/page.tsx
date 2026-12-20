@@ -1,7 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { getReleases } from '@/components/beerseeker/releases';
 import { SITE_CONFIG } from '@/components/beerseeker/siteConfig';
 
@@ -34,7 +33,7 @@ const ChangelogPage = async () => {
           beer<span>seeker</span>
         </Link>
         <Link className="header-download" href="/#download">
-          Get the app <ArrowUpRight size={16} aria-hidden="true" />
+          Get the app
         </Link>
       </header>
       <main id="main-content" className="wrap changelog">
@@ -51,7 +50,6 @@ const ChangelogPage = async () => {
             <div className="preview-download">
               <a className="button" href={latestApk.apkUrl!}>
                 Download latest Android build ({latestApk.name})
-                <ArrowDown size={19} aria-hidden="true" />
               </a>
               <p className="preview-note">
                 {latestApk.apkSize !== null &&
@@ -88,7 +86,7 @@ const ChangelogPage = async () => {
                   )}
                   {release.apkUrl && (
                     <a className="text-link" href={release.apkUrl}>
-                      Download APK <ArrowDown size={16} aria-hidden="true" />
+                      Download APK
                     </a>
                   )}
                 </div>
